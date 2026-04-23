@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа: JavaScript (30 заданий)</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; transition: background-color 0.3s; }
+        section { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9; }
+        .interactive-text { cursor: pointer; font-weight: bold; text-decoration: underline; }
+        .box { padding: 10px; background: #e0e0e0; display: inline-block; margin-top: 10px; }
+        button { margin-right: 10px; margin-top: 5px; margin-bottom: 5px; padding: 5px 10px; cursor: pointer; }
+        input { padding: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>Практическая работа: 30 задач на JavaScript</h1>
+
+    <section>
+        <h3>Задание 26: Изменить цвет текста</h3>
+        <span id="task26-text" class="interactive-text">Кликни на меня, чтобы покрасить в красный</span>
+    </section>
+
+    <section>
+        <h3>Задание 27: Скрыть элемент</h3>
+        <button id="task27-btn">Спрятать квадрат</button>
+        <br>
+        <div id="task27-el" class="box">Я квадрат, который исчезнет</div>
+    </section>
+
+    <section>
+        <h3>Задание 28: Показать значение input</h3>
+        <input type="text" id="task28-inp" placeholder="Напиши что-нибудь...">
+        <button id="task28-btn">Вывести в консоль</button>
+    </section>
+
+    <section>
+        <h3>Задание 29: Добавить элемент в список</h3>
+        <button id="task29-btn">Добавить <li></button>
+        <ul id="task29-list">
+            <li>Стартовый элемент</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Задание 30: Очистить поле после отправки</h3>
+        <form id="task30-form">
+            <input type="text" id="task30-inp" placeholder="Введите данные">
+            <button type="submit">Отправить форму</button>
+        </form>
+    </section>
+
+    <script>
+        // 1.
+        { let f = x => x ** 2; console.log('Задание 1 (5^2):', f(5)); }
+
+        // 2.
+        { let f = x => x % 3 === 0; console.log('Задание 2 (9 делится на 3?):', f(9)); }
+
+        // 3.
+        { let f = (a, b) => a % b; console.log('Задание 3 (10 % 3):', f(10, 3)); }
+
+        // 4.
+        { let f = c => (c * 9/5) + 32; console.log('Задание 4 (0°C в °F):', f(0)); }
+
+        // 5.
+        { let f = (a, b, c) => Math.max(a, b, c); console.log('Задание 5 (max из 1, 8, 3):', f(1, 8, 3)); }
+
+        // 6.
+        { let f = str => str.toUpperCase(); console.log('Задание 6 ("hello"):', f("hello")); }
+
+        // 7.
+        { let f = str => str.replace(/\s+/g, ''); console.log('Задание 7 (" a b c "):', f(" a b c ")); }
+
+        // 8.
+        { let f = str => str.replace(/a/gi, 'o').replace(/а/gi, 'о'); console.log('Задание 8 ("banana / банан"):', f("banana / банан")); }
+
+        // 9.
+        { 
+            let f = str => { let count = 0; for(let char of str) count++; return count; }; 
+            console.log('Задание 9 (длина "test"):', f("test")); 
+        }
+
+        // 10.
+        { let f = (str, sub) => str.includes(sub); console.log('Задание 10 ("hello" содержит "ell"?):', f("hello", "ell")); }
+
+        // 11.
+        { let f = arr => arr.reduce((sum, num) => num % 2 === 0 ? sum + num : sum, 0); console.log('Задание 11 ([1, 2, 3, 4]):', f([1, 2, 3, 4])); }
+
+        // 12.
+        { let f = (arr, limit) => arr.filter(num => num > limit).length; console.log('Задание 12 (>4 в [1, 5, 8, 2]):', f([1, 5, 8, 2], 4)); }
+
+        // 13.
+        { let f = arr => { arr.shift(); return arr; }; console.log('Задание 13 ([1, 2, 3]):', f([1, 2, 3])); }
+
+        // 14
+        { let f = (arr, el) => { arr.unshift(el); return arr; }; console.log('Задание 14 ([2, 3] + 1):', f([2, 3], 1)); }
+
+        // 15
+        { let f = arr => Math.max(...arr); console.log('Задание 15 (max в [1, 9, 3]):', f([1, 9, 3])); }
+
+        // 16
+        { let f = arr => Math.min(...arr); console.log('Задание 16 (min в [5, 2, 8]):', f([5, 2, 8])); }
+
+        // 17
+        { 
+            let f = arr => { let rev = []; for (let i = arr.length - 1; i >= 0; i--) rev.push(arr[i]); return rev; }; 
+            console.log('Задание 17 ([1, 2, 3]):', f([1, 2, 3])); 
+        }
+
+        // 18
+        { let f = arr => arr.reduce((sum, num, idx) => idx % 2 === 0 ? sum + num : sum, 0); console.log('Задание 18 ([10, 20, 30]):', f([10, 20, 30])); }
+
+        // 19
+        { let f = arr => [...arr]; console.log('Задание 19 (копия [1, 2]):', f([1, 2])); }
+
+        // 20
+        { let f = (arr, el) => arr.includes(el); console.log('Задание 20 (есть ли 5 в [1, 5, 3]):', f([1, 5, 3], 5)); }
+
+        // 21
+        { let user = { name: "Алиса", age: 20 }; console.log('Задание 21 (объект):', user); }
+
+        // 22
+        { let f = obj => Object.keys(obj); console.log('Задание 22 (ключи {a:1, b:2}):', f({a: 1, b: 2})); }
+
+        // 23
+        { let f = obj => Object.values(obj); console.log('Задание 23 (значения {a:1, b:2}):', f({a: 1, b: 2})); }
+
+        // 24
+        { let f = (obj, key, val) => { obj[key] = val; return obj; }; console.log('Задание 24 (добавлено c:3):', f({a: 1}, 'c', 3)); }
+
+        // 25
+        { let f = (obj, key) => { delete obj[key]; return obj; }; console.log('Задание 25 (удален a из {a:1, b:2}):', f({a: 1, b: 2}, 'a')); }
+
+        // 26
+        {
+            let el = document.getElementById('task26-text');
+            if (el) el.addEventListener('click', () => el.style.color = 'red');
+        }
+
+        // 27
+        {
+            let btn = document.getElementById('task27-btn');
+            let el = document.getElementById('task27-el');
+            if (btn && el) btn.addEventListener('click', () => el.style.display = 'none');
+        }
+
+        // 28
+        {
+            let btn = document.getElementById('task28-btn');
+            let inp = document.getElementById('task28-inp');
+            if (btn && inp) btn.addEventListener('click', () => console.log('Задание 28 (Введенный текст):', inp.value));
+        }
+
+        // 29
+        {
+            let btn = document.getElementById('task29-btn');
+            let list = document.getElementById('task29-list');
+            if (btn && list) btn.addEventListener('click', () => {
+                let li = document.createElement('li');
+                li.textContent = 'Новый элемент списка';
+                list.appendChild(li);
+            });
+        }
+
+        // 30
+        {
+            let form = document.getElementById('task30-form');
+            let inp = document.getElementById('task30-inp');
+            if (form && inp) form.addEventListener('submit', (event) => {
+                event.preventDefault(); // Предотвращаем перезагрузку страницы
+                console.log('Задание 30 (Форма отправлена):', inp.value);
+                inp.value = ''; // Очищаем поле
+            });
+        }
+    </script>
+</body>
+</html>
